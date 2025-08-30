@@ -22,6 +22,10 @@ public class UsuarioCrudImpl implements crud <Usuario>{
     PreparedStatement sentencia;
     public static Integer idusuario=null;
     public static String usuario_actual=null;
+    public static String rol_usuario=null;
+    public static String nombre=null;
+    public static String apellido=null;
+    
     //lo primero que se ejecuta cuando se crea un objeto
     public UsuarioCrudImpl() {
         Conexion conectar = new Conexion();
@@ -149,6 +153,33 @@ public class UsuarioCrudImpl implements crud <Usuario>{
 		
 		return null;
 	}
+	
+	public void ObtenerUser(Usuario obj){
+        try {
+            String sql = "SELECT id,nombre,apellido,usuario,rol from usuarios where usuario = ?";
+            sentencia = conec.prepareStatement(sql);
+            sentencia.setString(1, obj.getUsuario());
+            ResultSet rs = sentencia.executeQuery();
+            //recorrer una lista
+            if (rs.next()){
+                obj.setId(rs.getInt("id"));
+                obj.setNombre(rs.getString("nombre"));
+                obj.setApellido(rs.getString("apellido"));
+                obj.setUsuario(rs.getString("usuario"));
+                obj.setRol(rs.getString("rol"));
+                
+                idusuario = obj.getId();
+                usuario_actual = obj.getUsuario();
+                rol_usuario = obj.getRol();
+                nombre = obj.getNombre();
+                apellido = obj.getApellido();
+            }
+            
+        } catch (SQLException e) {
+            //Logger.getLogger(UsuarioCrudImpl.class.getName()).log(Level.SEVERE, null, e);
+        	System.out.println("Error al obtener user: " + e);
+        }
+    }
 	
 	// Hashear contraseña 
     public String hashPassword(String password) {

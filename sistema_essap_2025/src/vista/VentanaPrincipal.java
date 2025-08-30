@@ -5,12 +5,14 @@ import java.awt.EventQueue;
 import javax.swing.JFrame;
 
 import controlador.ClienteController;
+import controlador.FacturaController;
 import controlador.LecturaController;
 import controlador.MedidorController;
 import controlador.NuevoUsuarioController;
 import controlador.PropiedadController;
 import controlador.TarifaController;
 import dao.ClienteCrudImpl;
+import dao.FacturaCrudImpl;
 import dao.LecturaCrudImpl;
 import dao.MedidorCrudImpl;
 import dao.PropiedadCrudImpl;
@@ -153,6 +155,18 @@ public class VentanaPrincipal extends JFrame {
 			}
 		});
 		mnNewMenu_2.add(mntmNewMenuItem_4);
+		
+		JMenuItem mntmNewMenuItem_6 = new JMenuItem("Factura");
+		mntmNewMenuItem_6.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				GUIFactura factura = new GUIFactura();
+		        FacturaCrudImpl crud = new FacturaCrudImpl();
+		        FacturaController ctrl = new FacturaController(factura, crud);
+		        ctrl.mostrarVentana();
+			}
+		});
+		mntmNewMenuItem_6.setIcon(new ImageIcon("C:\\Users\\Windows 11\\Documents\\Facultad\\LP 1\\img\\reportes.png"));
+		mnNewMenu_2.add(mntmNewMenuItem_6);
 
 	}
 }

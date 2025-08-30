@@ -17,6 +17,8 @@ import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.table.TableModel;
 
 //import com.formdev.flatlaf.json.ParseException;
@@ -52,8 +54,12 @@ public class LecturaController implements ActionListener, KeyListener {
         this.gui.btn_editar.addActionListener(this);
         this.gui.btn_eliminar.addActionListener(this);
         this.gui.txt_buscar.addKeyListener(this);
+        this.gui.txt_lectura_inicio.addKeyListener(this);
+        this.gui.txt_lectura_cierre.addKeyListener(this);
         this.gui.btn_calendario1.addActionListener(this);
         this.gui.btn_calendario2.addActionListener(this);
+        this.gui.txt_fecha_inicio.addKeyListener(this);
+        this.gui.txt_fecha_fin.addKeyListener(this);
         //AutoCompleteDecorator.decorate(guiv.cbo_cliente);
 
         gui.table.addMouseListener(new MouseAdapter() {
@@ -65,6 +71,49 @@ public class LecturaController implements ActionListener, KeyListener {
 
                 setLecturaForm(model.getLecturaByRow(row));
             }
+        });
+        
+        gui.txt_fecha_fin.getDocument().addDocumentListener(new DocumentListener() {
+
+			@Override
+			public void insertUpdate(DocumentEvent e) {
+				// TODO Auto-generated method stub
+				calcularDiasCiclo();
+			}
+
+			@Override
+			public void removeUpdate(DocumentEvent e) {
+				// TODO Auto-generated method stub
+				calcularDiasCiclo();
+			}
+
+			@Override
+			public void changedUpdate(DocumentEvent e) {
+				// TODO Auto-generated method stub
+				calcularDiasCiclo();
+			}
+
+        });
+        
+        gui.txt_fecha_inicio.getDocument().addDocumentListener(new DocumentListener() {
+
+			@Override
+			public void insertUpdate(DocumentEvent e) {
+				// TODO Auto-generated method stub
+				calcularDiasCiclo();
+			}
+
+			@Override
+			public void removeUpdate(DocumentEvent e) {
+				// TODO Auto-generated method stub
+				calcularDiasCiclo();
+			}
+
+			@Override
+			public void changedUpdate(DocumentEvent e) {
+				// TODO Auto-generated method stub
+				calcularDiasCiclo();
+			}
         });
 
         habilitarCampos(false);
@@ -88,6 +137,16 @@ public class LecturaController implements ActionListener, KeyListener {
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		System.out.println("Evento click");
+		
+		if (e.getSource() == gui.txt_lectura_inicio) {
+			calcularConsumo();
+		}
+		
+		if (e.getSource() == gui.txt_lectura_cierre) {
+			calcularConsumo();
+		}
+		
+		
 
         if (e.getSource() == gui.txt_buscar) {
             String valor = gui.txt_buscar.getText();
@@ -152,6 +211,19 @@ public class LecturaController implements ActionListener, KeyListener {
                 return;
             }
             
+            Integer consumo = Integer.valueOf(gui.txt_consumo.getText());
+            
+            if (consumo < 0) {
+        		JOptionPane.showMessageDialog(gui, "La lectura inicial no puede ser mayor a la lectura de cierre.");
+        		return;
+        	}
+            
+            Integer diasFac = Integer.valueOf(gui.txt_dias_facturados.getText());
+            if (diasFac < 0) {
+        		JOptionPane.showMessageDialog(gui, "La Fecha inicial no puede ser antes a la Fecha final.");
+        		return;
+        	}
+            
             System.out.println("Evento click de guardar");
             if (operacion == 'N') {
                 try {
@@ -176,6 +248,7 @@ public class LecturaController implements ActionListener, KeyListener {
             listar("");
             limpiar();
 
+            
         }
         System.out.println(operacion);
 		
@@ -185,8 +258,8 @@ public class LecturaController implements ActionListener, KeyListener {
 	//Metodo encargado de habilitar o deshabilitar los campos
     private void habilitarCampos(Boolean estado) {
         gui.cbo_propiedad.setEnabled(estado);
-        gui.txt_consumo.setEnabled(estado);
-        gui.txt_dias_facturados.setEnabled(estado);
+        gui.txt_consumo.setEnabled(false);
+        gui.txt_dias_facturados.setEnabled(false);
         gui.txt_fecha_fin.setEnabled(false);
         gui.txt_fecha_inicio.setEnabled(false);
         gui.txt_lectura_cierre.setEnabled(estado);
@@ -295,6 +368,32 @@ public class LecturaController implements ActionListener, KeyListener {
     	return fechaStr;
     }
     
+
+    public void calcularDiasCiclo() {
+        //SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+    	String fechaInicio = gui.txt_fecha_inicio.getText();
+    	String fechaFin = gui.txt_fecha_fin.getText();
+    	
+    	
+        try {
+            java.util.Date inicio = sdf.parse(fechaInicio);
+            java.util.Date fin = sdf.parse(fechaFin);
+
+            // Calcular la diferencia en milisegundos
+            long diferencia = fin.getTime() - inicio.getTime();
+
+            // Convertir a días
+            long dias = diferencia / (1000 * 60 * 60 * 24);
+            Integer diasInt = (int) dias;
+            gui.txt_dias_facturados.setText(diasInt.toString());
+            
+        } catch (ParseException e) {
+            System.out.println("error calculando dias facturados: " + e);
+             // en caso de error
+        }
+    }
+
+    
     private void llenarComboMedidor(JComboBox cbo){
         DefaultComboBoxModel<Medidor> model = new DefaultComboBoxModel();
         
@@ -314,6 +413,22 @@ public class LecturaController implements ActionListener, KeyListener {
         cbo.setModel(model);
     }
     
+    private void calcularConsumo() {
+    	Integer inicio = Integer.valueOf(gui.txt_lectura_inicio.getText());
+    	Integer cierre = Integer.valueOf(gui.txt_lectura_cierre.getText());
+    	
+    	if (inicio == null) {
+    		gui.txt_consumo.setText("0");
+    		return;
+    	}
+    	if (cierre == null) {
+    		gui.txt_consumo.setText("0");
+    		return;
+    	}
+    	Integer consumo = cierre - inicio;
+    		gui.txt_consumo.setText(consumo.toString());
+    }
+    
 	@Override
 	public void keyTyped(KeyEvent e) {
 		// TODO Auto-generated method stub
@@ -324,13 +439,14 @@ public class LecturaController implements ActionListener, KeyListener {
 	public void keyPressed(KeyEvent e) {
 		// TODO Auto-generated method stub
 		this.listar(gui.txt_buscar.getText());
+
 		
 	}
 
 	@Override
 	public void keyReleased(KeyEvent e) {
 		// TODO Auto-generated method stub
-		
+		this.calcularConsumo();
 	}
 	
 }

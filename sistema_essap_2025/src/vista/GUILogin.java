@@ -163,7 +163,7 @@ public class GUILogin extends JDialog {
 		    usuario.setContraseña(txt_contraseña.getText().trim());
 		    
 		    if (dao.loginUser(usuario)){
-		        //dao.ObtenerUser(usuario);
+		        dao.ObtenerUser(usuario);
 		        VentanaPrincipal guimain = new VentanaPrincipal();
 		        JOptionPane.showMessageDialog(this, "Sesión iniciada correctamente");
 		        this.setVisible(false);

@@ -27,7 +27,7 @@ public class LecturaCrudImpl implements crud <Lectura>{
 
 	public void insertar(Lectura obj) {
 		try {
-            String sql = "INSERT INTO lecturas (fkidmedidor,fecha_inicio,fecha_fin,lectura_inicio,lectura_cierre,consumo,dias_facturados) VALUES (?,?,?,?,?,?,?)";
+            String sql = "INSERT INTO lecturas (fkidmedidor,fecha_inicio,fecha_fin,lectura_inicio,lectura_cierre,consumo,dias_facturados,facturado) VALUES (?,?,?,?,?,?,?,false)";
             sentencia = conec.prepareStatement(sql);
             //Dar valor a los parametros "?"
             sentencia.setInt(1, obj.getMedidor().getId());
@@ -41,7 +41,7 @@ public class LecturaCrudImpl implements crud <Lectura>{
             sentencia.executeUpdate();//Ejecutar Sentencia
         } catch (SQLException e) {
             //Logger.getLogger(UsuarioCrudImpl.class.getName()).log(Level.SEVERE, null, e);
-        	System.out.print("Error al crear Medidor: " + e);
+        	System.out.print("Error al crear lectura: " + e);
         }
 	}
 
@@ -58,6 +58,19 @@ public class LecturaCrudImpl implements crud <Lectura>{
             sentencia.setInt(6, obj.getConsumo());
             sentencia.setInt(7, obj.getDiasFacturados());
             sentencia.setInt(8, obj.getId());
+            
+            sentencia.executeUpdate();//Ejecutar Sentencia
+		} catch (SQLException e) {
+			System.out.print("Error al editar Medidor " + e);
+		}
+	}
+	
+	public void actualizarEstado(Lectura obj) {
+		try {
+			String sql = "UPDATE lecturas SET facturado = true WHERE id=?";
+			sentencia = conec.prepareStatement(sql);
+            //Dar valor a los parametros "?"
+            sentencia.setInt(1, obj.getId());
             
             sentencia.executeUpdate();//Ejecutar Sentencia
 		} catch (SQLException e) {
@@ -103,6 +116,7 @@ public class LecturaCrudImpl implements crud <Lectura>{
                 lectura.setLecturaCierre(rs.getInt("lectura_cierre"));
                 lectura.setDiasFacturados(rs.getInt("dias_facturados"));
                 lectura.setConsumo(rs.getInt("consumo"));
+                lectura.setFacturado(rs.getBoolean("facturado"));
                 
                 
                 //Dar valor a variable medidor
@@ -126,6 +140,45 @@ public class LecturaCrudImpl implements crud <Lectura>{
 	    return fechaSQL;
 	}
 	
-	
+	public List<Lectura> Combolistar(String textoBuscado) {
+		ArrayList<Lectura> lista = new ArrayList<>();
+		
+		try {
+            String sql = "select l.*, m.id as id_medidor from lecturas l "
+            		+ "inner join medidores m on m.id=l.fkidmedidor "
+            		+ "where m.id ||' '|| l.fecha_fin ilike ? AND l.facturado != true order by l.id ";
+            sentencia = conec.prepareStatement(sql);
+            sentencia.setString(1, "%" + textoBuscado + "%");
+            ResultSet rs = sentencia.executeQuery();
+
+            //recorrer una lista
+            while (rs.next()) {
+                Lectura lectura = new Lectura();
+                Medidor medidor = new Medidor();
+                Cliente cliente = new Cliente();
+                
+                lectura.setId(rs.getInt("id"));
+                lectura.setFechaInicio(rs.getDate("fecha_inicio"));
+                lectura.setFechaFin(rs.getDate("fecha_fin"));
+                lectura.setLecturaInicio(rs.getInt("lectura_inicio"));
+                lectura.setLecturaCierre(rs.getInt("lectura_cierre"));
+                lectura.setDiasFacturados(rs.getInt("dias_facturados"));
+                lectura.setConsumo(rs.getInt("consumo"));
+                lectura.setFacturado(rs.getBoolean("facturado"));
+                
+                
+                //Dar valor a variable medidor
+                medidor.setId(rs.getInt("id_medidor"));
+                lectura.setMedidor(medidor);
+                
+                
+                lista.add(lectura);
+            }
+
+        } catch (SQLException ex) {
+        	System.out.print("Error al listar lectura: " + ex);
+        }
+		return lista;
+	}
 	
 }

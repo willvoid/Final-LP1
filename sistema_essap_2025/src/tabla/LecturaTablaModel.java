@@ -10,7 +10,7 @@ import modelo.Lectura;
 public class LecturaTablaModel extends AbstractTableModel {
 		List<Lectura> lista = new ArrayList<>();
 
-	    private String[] columnas = {"ID LECTURA", "NRO MEDIDOR","INICIO CICLO","FIN CICLO", "LECTURA INICIAL", "LECTURA CIERRE", "CONSUMO", "DIAS FACTURADOS"};
+	    private String[] columnas = {"ID LECTURA", "NRO MEDIDOR","INICIO CICLO","FIN CICLO", "LECTURA INICIAL", "LECTURA CIERRE", "CONSUMO", "DIAS FACTURADOS", "FACTURADO"};
 
 	    public void setLista(List<Lectura> lista) {
 	        // Inicializamos las lista de marcas
@@ -46,6 +46,8 @@ public class LecturaTablaModel extends AbstractTableModel {
 	                return lectura.getConsumo();
 	            case 7:
 	                return lectura.getDiasFacturados();
+	            case 8:
+	            	return lectura.getFacturado();
 	            default:
 	                return null;
 	        }

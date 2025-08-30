@@ -11,6 +11,13 @@ public class Lectura {
 	private Integer lecturaCierre;
 	private Integer consumo;
 	private Integer diasFacturados;
+	private Boolean facturado;
+	public Boolean getFacturado() {
+		return facturado;
+	}
+	public void setFacturado(Boolean facturado) {
+		this.facturado = facturado;
+	}
 	public Integer getId() {
 		return id;
 	}
@@ -61,6 +68,11 @@ public class Lectura {
 	}
 	
 	
+	@Override
+    public String toString() {
+        // Lo que se mostrará en el combo
+        return "ID Lectura: " + id + " - " + facturado; 
+    }
 	
 	
 	

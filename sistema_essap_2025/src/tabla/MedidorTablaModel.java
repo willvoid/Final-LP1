@@ -10,7 +10,7 @@ import modelo.Medidor;
 public class MedidorTablaModel extends AbstractTableModel {
 		List<Medidor> lista = new ArrayList<>();
 
-	    private String[] columnas = {"ID LECTURA", "ID PROPIEDAD", "TIPO PROPIEDAD", "RUC CLIENTE"};
+	    private String[] columnas = {"NRO DE MEDIDOR", "ID PROPIEDAD", "TIPO PROPIEDAD", "RUC CLIENTE"};
 
 	    public void setLista(List<Medidor> lista) {
 	        // Inicializamos las lista de marcas
