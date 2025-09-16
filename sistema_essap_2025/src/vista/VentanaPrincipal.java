@@ -100,7 +100,7 @@ public class VentanaPrincipal extends JFrame {
 		});
 		mnNewMenu_1.add(mntmNewMenuItem_1);
 		
-		JMenuItem mntmNewMenuItem_2 = new JMenuItem("Residencias");
+		JMenuItem mntmNewMenuItem_2 = new JMenuItem("Inmuebles");
 		mntmNewMenuItem_2.setIcon(new ImageIcon("C:\\Users\\Windows 11\\Documents\\Facultad\\LP 1\\img\\icons8-casa-batlló-48.png"));
 		mntmNewMenuItem_2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {

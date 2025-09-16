@@ -6,6 +6,7 @@ public class Tarifa {
 	private Integer rango_max;
 	private Integer precio_m3;
 	private Integer cargo_fijo;
+	private Integer precioEx;
 	
 	public Integer getId() {
 		return id;
@@ -36,6 +37,12 @@ public class Tarifa {
 	}
 	public void setCargo_fijo(Integer cargo_fijo) {
 		this.cargo_fijo = cargo_fijo;
+	}
+	public Integer getPrecioEx() {
+		return precioEx;
+	}
+	public void setPrecioEx(Integer precioEx) {
+		this.precioEx = precioEx;
 	}
 	
 	

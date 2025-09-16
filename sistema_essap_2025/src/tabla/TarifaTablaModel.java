@@ -10,7 +10,7 @@ import modelo.Tarifa;
 public class TarifaTablaModel extends AbstractTableModel {
 		List<Tarifa> lista = new ArrayList<>();
 
-	    private String[] columnas = {"ID", "RANGO MIN", "RANGO MAX","PRECIO M3", "CARGO FIJO"};
+	    private String[] columnas = {"ID", "RANGO MIN", "RANGO MAX","PRECIO M3", "CARGO FIJO", "EXEDENTE"};
 
 	    public void setLista(List<Tarifa> lista) {
 	        // Inicializamos las lista de marcas
@@ -39,7 +39,9 @@ public class TarifaTablaModel extends AbstractTableModel {
 	            case 3:
 	                return tarifa.getPrecio_m3();
 	            case 4:
-	                return tarifa.getCargo_fijo();  
+	                return tarifa.getCargo_fijo();
+	            case 5:
+	            	return tarifa.getPrecioEx();
 	            default:
 	                return null;
 	        }

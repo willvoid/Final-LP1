@@ -43,6 +43,8 @@ public class GUITarifa extends JDialog {
 	public JTextField txt_buscar;
 	private JLabel lblNewLabel_7;
 	public JTable table;
+	public JTextField txt_precioEx;
+	private JLabel lblNewLabel;
 
 	/**
 	 * Launch the application.
@@ -89,11 +91,11 @@ public class GUITarifa extends JDialog {
 		txt_cargoFijo.setColumns(10);
 		
 		btn_guardar = new JButton("Guardar");
-		btn_guardar.setBounds(80, 344, 89, 23);
+		btn_guardar.setBounds(80, 405, 89, 23);
 		desktopPane.add(btn_guardar);
 		
 		btn_cancelar = new JButton("Cancelar");
-		btn_cancelar.setBounds(179, 344, 89, 23);
+		btn_cancelar.setBounds(179, 405, 89, 23);
 		desktopPane.add(btn_cancelar);
 		
 		lblNewLabel_1 = new JLabel("Rango Min");
@@ -111,6 +113,15 @@ public class GUITarifa extends JDialog {
 		lblNewLabel_4 = new JLabel("Cargo Fijo");
 		lblNewLabel_4.setBounds(80, 250, 81, 14);
 		desktopPane.add(lblNewLabel_4);
+		
+		txt_precioEx = new JTextField();
+		txt_precioEx.setBounds(80, 351, 192, 25);
+		desktopPane.add(txt_precioEx);
+		txt_precioEx.setColumns(10);
+		
+		lblNewLabel = new JLabel("Precio Exedente (M3)");
+		lblNewLabel.setBounds(80, 326, 122, 14);
+		desktopPane.add(lblNewLabel);
 		
 		desktopPane_1 = new JDesktopPane();
 		desktopPane_1.setBounds(366, 11, 841, 458);

@@ -144,6 +144,7 @@ public class TarifaController implements ActionListener, KeyListener {
         gui.txt_rangoMax.setEnabled(estado);
         gui.txt_precioM3.setEnabled(estado);
         gui.txt_cargoFijo.setEnabled(estado);
+        gui.txt_precioEx.setEnabled(estado);
     }
 
     private void habilitarBoton(Boolean estado) {
@@ -156,6 +157,7 @@ public class TarifaController implements ActionListener, KeyListener {
         gui.txt_rangoMax.setText("");
         gui.txt_precioM3.setText("");
         gui.txt_cargoFijo.setText("");
+        gui.txt_precioEx.setText("");
     }
 
     // funcion o metodo encargado de recuperrar los valores de los JTextField en un objeto
@@ -164,6 +166,7 @@ public class TarifaController implements ActionListener, KeyListener {
         tarifa.setRango_max(Integer.valueOf(gui.txt_rangoMax.getText()));
         tarifa.setPrecio_m3(Integer.valueOf(gui.txt_precioM3.getText()));
         tarifa.setCargo_fijo(Integer.valueOf(gui.txt_cargoFijo.getText()));
+        tarifa.setPrecioEx(Integer.valueOf(gui.txt_precioEx.getText()));
         return tarifa;
     }
     
@@ -195,7 +198,7 @@ public class TarifaController implements ActionListener, KeyListener {
         gui.txt_precioM3.setText(item.getPrecio_m3().toString());
         gui.txt_rangoMax.setText(item.getRango_max().toString());
         gui.txt_rangoMin.setText(item.getRango_min().toString());
-
+        gui.txt_precioEx.setText(item.getPrecioEx().toString());
     }
 
 	@Override

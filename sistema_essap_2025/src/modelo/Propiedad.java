@@ -7,6 +7,7 @@ public class Propiedad {
 	private String dimension;
 	private String ubicacion;
 	private Cliente cliente;
+	private Categoria categoria;
 	
 	public Integer getId() {
 		return id;
@@ -44,10 +45,21 @@ public class Propiedad {
 	public void setCliente(Cliente cliente) {
 		this.cliente = cliente;
 	}
+	
+	
+	public Categoria getCategoria() {
+		return categoria;
+	}
+	public void setCategoria(Categoria categoria) {
+		this.categoria = categoria;
+	}
+	
 	@Override
 	public String toString() {
 		return id + " - " + tipoPropiedad + " - " + cliente.getRuc();
 	}
+	
+	
 	
 	public boolean equals(Object obj) {
         Integer cod1 = getId();

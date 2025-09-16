@@ -10,6 +10,7 @@ import java.util.List;
 
 import javax.swing.JOptionPane;
 
+import modelo.Categoria;
 import modelo.Cliente;
 import modelo.Propiedad;
 import vista.GUILogin;
@@ -26,7 +27,7 @@ public class PropiedadCrudImpl implements crud <Propiedad>{
 
 	public void insertar(Propiedad obj) {
 		try {
-            String sql = "INSERT INTO propiedades (tipopropiedad,nivel,dimension,fkidcliente,ubicacion) VALUES (?,?,?,?,?)";
+            String sql = "INSERT INTO propiedades (tipopropiedad,nivel,dimension,fkidcliente,ubicacion,fkidcategoria) VALUES (?,?,?,?,?,?)";
             sentencia = conec.prepareStatement(sql);
             //Dar valor a los parametros "?"
             sentencia.setString(1, obj.getTipoPropiedad());
@@ -34,6 +35,7 @@ public class PropiedadCrudImpl implements crud <Propiedad>{
             sentencia.setString(3, obj.getDimension());
             sentencia.setInt(4, obj.getCliente().getId());
             sentencia.setString(5, obj.getUbicacion());
+            sentencia.setInt(6, obj.getCategoria().getIdcategoria());
 
             sentencia.executeUpdate();//Ejecutar Sentencia
         } catch (SQLException e) {
@@ -44,7 +46,7 @@ public class PropiedadCrudImpl implements crud <Propiedad>{
 
 	public void actualizar(Propiedad obj) {
 		try {
-			String sql = "UPDATE propiedades SET tipopropiedad=?,nivel=?,dimension=?,fkidcliente=?,ubicacion=? WHERE id=?";
+			String sql = "UPDATE propiedades SET tipopropiedad=?,nivel=?,dimension=?,fkidcliente=?,ubicacion=?,fkidcategoria=? WHERE id=?";
 			sentencia = conec.prepareStatement(sql);
             //Dar valor a los parametros "?"
 			sentencia.setString(1, obj.getTipoPropiedad());
@@ -52,7 +54,8 @@ public class PropiedadCrudImpl implements crud <Propiedad>{
             sentencia.setString(3, obj.getDimension());
             sentencia.setInt(4, obj.getCliente().getId());
             sentencia.setString(5, obj.getUbicacion());
-            sentencia.setInt(6, obj.getId());
+            sentencia.setInt(6, obj.getCategoria().getIdcategoria());
+            sentencia.setInt(7, obj.getId());
             
             sentencia.executeUpdate();//Ejecutar Sentencia
 		} catch (SQLException e) {
@@ -78,8 +81,9 @@ public class PropiedadCrudImpl implements crud <Propiedad>{
 		ArrayList<Propiedad> lista = new ArrayList<>();
 		
 		try {
-            String sql = "select p.*, c.ruc as ruc from propiedades p "
+            String sql = "select p.*, c.ruc as ruc, ca.categoria as categoria from propiedades p "
             		+ "inner join clientes c on c.id=p.fkidcliente "
+            		+ "inner join categorias ca on ca.idcategoria=p.fkidcategoria "
             		+ "where dimension ||' '|| tipopropiedad ||' '|| c.ruc ilike ? order by id asc";
             sentencia = conec.prepareStatement(sql);
             sentencia.setString(1, "%" + textoBuscado + "%");
@@ -89,12 +93,16 @@ public class PropiedadCrudImpl implements crud <Propiedad>{
             while (rs.next()) {
                 Propiedad propiedad = new Propiedad();
                 Cliente cliente = new Cliente();
+                Categoria categoria = new Categoria();
                 
                 propiedad.setId(rs.getInt("id"));
                 propiedad.setTipoPropiedad(rs.getString("tipopropiedad"));
                 propiedad.setNivel(rs.getString("nivel"));
                 propiedad.setDimension(rs.getString("dimension"));
                 propiedad.setUbicacion(rs.getString("ubicacion"));
+                
+                categoria.setCategoria(rs.getString("categoria"));
+                propiedad.setCategoria(categoria);
                 
                 //Dar valor a variable cliente
                 cliente.setId(rs.getInt("fkidcliente"));

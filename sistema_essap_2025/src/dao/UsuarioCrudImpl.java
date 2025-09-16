@@ -87,7 +87,7 @@ public class UsuarioCrudImpl implements crud <Usuario>{
 	public boolean loginUser(Usuario obj) {
 	    boolean respuesta = false;
 	    try {
-	        // Buscar solo el usuario y recuperar la contraseña hasheada
+	    	// Buscar solo el usuario y recuperar la contraseña hasheada
 	        String sql = "SELECT clave FROM usuarios WHERE usuario = ?";
 	        sentencia = conec.prepareStatement(sql);
 	        sentencia.setString(1, obj.getUsuario());

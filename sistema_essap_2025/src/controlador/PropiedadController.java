@@ -14,8 +14,10 @@ import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.table.TableModel;
 
+import dao.CategoriaCrudImpl;
 import dao.ClienteCrudImpl;
 import dao.PropiedadCrudImpl;
+import modelo.Categoria;
 import modelo.Cliente;
 import modelo.Propiedad;
 import tabla.PropiedadTablaModel;
@@ -27,6 +29,7 @@ public class PropiedadController implements ActionListener, KeyListener {
     private PropiedadCrudImpl crud;
     
     private ClienteCrudImpl crudCliente = new ClienteCrudImpl();
+	private CategoriaCrudImpl crudCate = new CategoriaCrudImpl();
 
     private char operacion;
     Propiedad cliente = new Propiedad();
@@ -58,6 +61,8 @@ public class PropiedadController implements ActionListener, KeyListener {
         habilitarCampos(false);
         habilitarBoton(false);
         llenarComboCliente(gui.cbo_propietario);
+        llenarComboCategoria(gui.cbo_categoria);
+        gui.cbo_propiedad.setVisible(false);
         listar("");
     }
     
@@ -124,12 +129,7 @@ public class PropiedadController implements ActionListener, KeyListener {
                 JOptionPane.showMessageDialog(gui, "favor completar los datos");
                 return;
             }
-            Integer indexSeleccionado = gui.cbo_propiedad.getSelectedIndex();
             
-            if (indexSeleccionado==0) {
-            	JOptionPane.showMessageDialog(gui, "Seleccione una categoría válida.");
-                return;
-            }
             
             System.out.println("Evento click de guardar");
             if (operacion == 'N') {
@@ -182,14 +182,12 @@ public class PropiedadController implements ActionListener, KeyListener {
         cliente.setDimension(gui.txt_dimension.getText());
         cliente.setCliente((Cliente) gui.cbo_propietario.getSelectedItem());
         cliente.setUbicacion(gui.txt_ubicacion.getText());
+        cliente.setCategoria((Categoria) gui.cbo_categoria.getSelectedItem());
         return cliente;
     }
     
     private boolean validarDatos() {
         boolean vacio = false;
-        if (gui.cbo_propiedad.getSelectedIndex() == 0) {
-            vacio = true;
-        }
         if (gui.cbo_nivel.getSelectedIndex() == 0) {
             vacio = true;
         }
@@ -232,6 +230,23 @@ public class PropiedadController implements ActionListener, KeyListener {
         for (int i = 0; i < lista.size(); i++) {
             Cliente cliente = lista.get(i);
             model.addElement(cliente);
+        }
+        cbo.setModel(model);
+    }
+    
+    private void llenarComboCategoria(JComboBox cbo){
+        DefaultComboBoxModel<Categoria> model = new DefaultComboBoxModel();
+        
+        // Agregar el item "Seleccionar Producto"
+        Categoria seleccionar = new Categoria();
+        seleccionar.setIdcategoria(-1);
+        seleccionar.setCategoria("Seleccionar");
+        model.addElement(seleccionar);
+        //AutoCompleteDecorator.decorate(cbo);
+        List<Categoria> lista = crudCate.listar("");
+        for (int i = 0; i < lista.size(); i++) {
+            Categoria categoria = lista.get(i);
+            model.addElement(categoria);
         }
         cbo.setModel(model);
     }

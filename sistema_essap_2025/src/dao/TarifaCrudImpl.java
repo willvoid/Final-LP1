@@ -23,13 +23,14 @@ public class TarifaCrudImpl implements crud <Tarifa>{
 
 	public void insertar(Tarifa obj) {
 		try {
-            String sql = "INSERT INTO tarifas (rango_min,rango_max,precio_m3,cargo_fijo) VALUES (?,?,?,?)";
+            String sql = "INSERT INTO tarifas (rango_min,rango_max,precio_m3,cargo_fijo,precio_exedente) VALUES (?,?,?,?,?)";
             sentencia = conec.prepareStatement(sql);
             //Dar valor a los parametros "?"
             sentencia.setInt(1, obj.getRango_min());
             sentencia.setInt(2, obj.getRango_max());
             sentencia.setInt(3, obj.getPrecio_m3());
             sentencia.setInt(4, obj.getCargo_fijo());
+            sentencia.setInt(5, obj.getPrecioEx());
 
             sentencia.executeUpdate();//Ejecutar Sentencia
         } catch (SQLException e) {
@@ -40,14 +41,15 @@ public class TarifaCrudImpl implements crud <Tarifa>{
 
 	public void actualizar(Tarifa obj) {
 		try {
-			String sql = "UPDATE tarifas SET rango_min=?,rango_max=?,precio_m3=?,cargo_fijo=? WHERE id=?";
+			String sql = "UPDATE tarifas SET rango_min=?,rango_max=?,precio_m3=?,cargo_fijo=?,precio_exedente=? WHERE id=?";
 			sentencia = conec.prepareStatement(sql);
             //Dar valor a los parametros "?"
 			sentencia.setInt(1, obj.getRango_min());
             sentencia.setInt(2, obj.getRango_max());
             sentencia.setInt(3, obj.getPrecio_m3());
             sentencia.setInt(4, obj.getCargo_fijo());
-            sentencia.setInt(5, obj.getId());
+            sentencia.setInt(5, obj.getPrecioEx());
+            sentencia.setInt(6, obj.getId());
             
             sentencia.executeUpdate();//Ejecutar Sentencia
 		} catch (SQLException e) {
@@ -87,6 +89,7 @@ public class TarifaCrudImpl implements crud <Tarifa>{
                 tarifa.setRango_max(rs.getInt("rango_max"));
                 tarifa.setPrecio_m3(rs.getInt("precio_m3"));
                 tarifa.setCargo_fijo(rs.getInt("cargo_fijo"));
+                tarifa.setPrecioEx(rs.getInt("precio_exedente"));
                 
                 lista.add(tarifa);
                 System.out.println("Listado correctamente");

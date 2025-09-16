@@ -10,7 +10,7 @@ import modelo.Propiedad;
 public class PropiedadTablaModel extends AbstractTableModel {
 		List<Propiedad> lista = new ArrayList<>();
 
-	    private String[] columnas = {"ID", "TIPO DE PROPIEDAD", "NIVEL","DIMENSION", "UBICACION", "RUC / CLIENTE"};
+	    private String[] columnas = {"ID", "TIPO DE PROPIEDAD", "NIVEL","DIMENSION", "UBICACION", "RUC / CLIENTE", "CATEGORIA"};
 
 	    public void setLista(List<Propiedad> lista) {
 	        // Inicializamos las lista de marcas
@@ -42,6 +42,8 @@ public class PropiedadTablaModel extends AbstractTableModel {
 	                return propiedad.getUbicacion();  
 	            case 5:
 	                return propiedad.getCliente().getRuc();
+	            case 6:
+	            	return propiedad.getCategoria().getCategoria();
 	            default:
 	                return null;
 	        }

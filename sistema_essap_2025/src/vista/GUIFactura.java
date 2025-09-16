@@ -25,6 +25,8 @@ public class GUIFactura extends JFrame {
 	public JComboBox cbo_lectura;
 	public JButton btn_factura;
 	public JLabel lbl_total;
+	public JTextField txt_exedente;
+	private JLabel lblNewLabel_3;
 
 	/**
 	 * Launch the application.
@@ -94,7 +96,7 @@ public class GUIFactura extends JFrame {
 		
 		lbl_total = new JLabel("0");
 		lbl_total.setFont(new Font("Tahoma", Font.BOLD, 14));
-		lbl_total.setBounds(434, 362, 46, 14);
+		lbl_total.setBounds(434, 362, 91, 14);
 		desktopPane.add(lbl_total);
 		
 		JLabel lblNewLabel_5 = new JLabel("Consumo (M3):");
@@ -110,6 +112,15 @@ public class GUIFactura extends JFrame {
 		txt_idusuario.setBounds(36, 477, 86, 20);
 		desktopPane.add(txt_idusuario);
 		txt_idusuario.setColumns(10);
+		
+		txt_exedente = new JTextField();
+		txt_exedente.setBounds(354, 304, 171, 20);
+		desktopPane.add(txt_exedente);
+		txt_exedente.setColumns(10);
+		
+		lblNewLabel_3 = new JLabel("Exedente:");
+		lblNewLabel_3.setBounds(255, 307, 59, 14);
+		desktopPane.add(lblNewLabel_3);
 
 	}
 }

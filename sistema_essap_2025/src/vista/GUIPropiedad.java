@@ -33,7 +33,6 @@ public class GUIPropiedad extends JDialog {
 	public JButton btn_nuevo;
 	public JButton btn_editar;
 	public JButton btn_eliminar;
-	private JLabel lblNewLabel;
 	private JLabel lblNewLabel_2;
 	private JLabel lblNewLabel_3;
 	private JLabel lblNewLabel_5;
@@ -44,6 +43,7 @@ public class GUIPropiedad extends JDialog {
 	public JComboBox cbo_nivel;
 	public JComboBox cbo_propietario;
 	public JComboBox cbo_propiedad;
+	public JComboBox cbo_categoria;
 
 	/**
 	 * Launch the application.
@@ -80,16 +80,12 @@ public class GUIPropiedad extends JDialog {
 		txt_ubicacion.setColumns(10);
 		
 		btn_guardar = new JButton("Guardar");
-		btn_guardar.setBounds(78, 351, 89, 23);
+		btn_guardar.setBounds(78, 391, 89, 23);
 		desktopPane.add(btn_guardar);
 		
 		btn_cancelar = new JButton("Cancelar");
-		btn_cancelar.setBounds(177, 351, 89, 23);
+		btn_cancelar.setBounds(177, 391, 89, 23);
 		desktopPane.add(btn_cancelar);
-		
-		lblNewLabel = new JLabel("Propiedad");
-		lblNewLabel.setBounds(78, 11, 68, 14);
-		desktopPane.add(lblNewLabel);
 		
 		lblNewLabel_2 = new JLabel("Nivel");
 		lblNewLabel_2.setBounds(78, 69, 46, 14);
@@ -104,7 +100,7 @@ public class GUIPropiedad extends JDialog {
 		desktopPane.add(lblNewLabel_5);
 		
 		cbo_propiedad = new JComboBox();
-		cbo_propiedad.setModel(new DefaultComboBoxModel(new String[] {"Seleccionar", "Residencia"}));
+		cbo_propiedad.setModel(new DefaultComboBoxModel(new String[] {"Residencia"}));
 		cbo_propiedad.setBounds(79, 36, 195, 22);
 		desktopPane.add(cbo_propiedad);
 		
@@ -120,6 +116,14 @@ public class GUIPropiedad extends JDialog {
 		JLabel lblNewLabel_2_1 = new JLabel("Propietario");
 		lblNewLabel_2_1.setBounds(78, 191, 89, 14);
 		desktopPane.add(lblNewLabel_2_1);
+		
+		cbo_categoria = new JComboBox();
+		cbo_categoria.setBounds(78, 358, 195, 22);
+		desktopPane.add(cbo_categoria);
+		
+		JLabel lblNewLabel = new JLabel("Categoria Inmueble");
+		lblNewLabel.setBounds(78, 333, 107, 14);
+		desktopPane.add(lblNewLabel);
 		
 		desktopPane_1 = new JDesktopPane();
 		desktopPane_1.setBounds(366, 11, 841, 483);

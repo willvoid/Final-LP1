@@ -226,10 +226,15 @@ public class FacturaController implements ActionListener, KeyListener {
                 if (tarifa != null) {
                     Integer cargoFijo = tarifa.getCargo_fijo();
                     Integer costo = (consumo * tarifa.getPrecio_m3());
-                    Integer total = cargoFijo + costo;
+                    Integer costoEx = ((consumo - tarifa.getRango_max())*tarifa.getPrecioEx());
+                    if (costoEx<= 0) {
+                    	costoEx = 0;
+                    }
+                    Integer total = cargoFijo + costo + costoEx;
                     // Mostrar valores en la GUI
                     gui.txt_cargoFIjo.setText(cargoFijo.toString()); 
                     gui.txt_costoConsumo.setText(costo.toString());
+                    gui.txt_exedente.setText(costoEx.toString());
                     gui.lbl_total.setText(total.toString());
                 } else {
                     gui.txt_cargoFIjo.setText("0");
@@ -247,6 +252,8 @@ public class FacturaController implements ActionListener, KeyListener {
         for (Tarifa t : tarifas) {
             if (consumo >= t.getRango_min() && consumo <= t.getRango_max()) {
                 return t; // Devuelve la tarifa encontrada
+            }else if (consumo > t.getRango_max()){
+            	return t;
             }
         }
         return null; // Si no encuentra ninguna
